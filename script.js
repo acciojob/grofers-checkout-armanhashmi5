@@ -4,7 +4,7 @@ document.body.appendChild(getSumBtn);
 
 const getSum = () => {
 //Add your code here
-  const priceCells = document.querySelectorAll("table .price, table .prices");
+	const priceCells = document.querySelectorAll(".price");
   let total = 0;
 
   priceCells.forEach((cell) => {
@@ -17,7 +17,6 @@ const getSum = () => {
   const table = document.querySelector("table");
   if (!table) return;
 
-  // Prevent stacking extra total rows on repeated clicks
   let totalRow = document.getElementById("total-row");
   if (!totalRow) {
     totalRow = document.createElement("tr");
@@ -30,7 +29,5 @@ const getSum = () => {
 
   totalRow.firstElementChild.textContent = total;
 };
-};
-
 getSumBtn.addEventListener("click", getSum);
 
