@@ -1,29 +1,32 @@
 const getSumBtn = document.createElement("button");
-getSumBtn.textContent = "Get Total Price";
+getSumBtn.append("Get Total Price");
 document.body.appendChild(getSumBtn);
 
 const getSum = () => {
-  const prices = document.querySelectorAll("table .price");
+  const priceCells = document.querySelectorAll(".price");
   let total = 0;
 
-  prices.forEach((cell) => {
-    const num = Number(cell.textContent.trim());
-    if (!Number.isNaN(num)) total += num;
+  priceCells.forEach((cell) => {
+    const value = parseFloat(cell.textContent.trim());
+    if (!Number.isNaN(value)) {
+      total += value;
+    }
   });
 
   const table = document.querySelector("table");
   if (!table) return;
 
-  let ansCell = document.getElementById("ans");
-  if (!ansCell) {
-    const row = document.createElement("tr");
-    ansCell = document.createElement("td");
-    ansCell.id = "ans";
-    row.appendChild(ansCell);
-    table.appendChild(row);
+  let totalRow = document.getElementById("total-row");
+  if (!totalRow) {
+    totalRow = document.createElement("tr");
+    totalRow.id = "total-row";
+    const totalCell = document.createElement("td");
+    totalCell.id = "ans";
+    totalRow.appendChild(totalCell);
+    table.appendChild(totalRow);
   }
 
-  ansCell.textContent = String(total);
+  totalRow.firstElementChild.textContent = total;
 };
 
 getSumBtn.addEventListener("click", getSum);
