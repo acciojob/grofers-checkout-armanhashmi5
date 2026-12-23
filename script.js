@@ -3,8 +3,7 @@ getSumBtn.append("Get Total Price");
 document.body.appendChild(getSumBtn);
 
 const getSum = () => {
-//Add your code here
-	const priceCells = document.querySelectorAll(".prices");
+  const priceCells = document.querySelectorAll(".price");
   let total = 0;
 
   priceCells.forEach((cell) => {
@@ -29,5 +28,5 @@ const getSum = () => {
 
   totalRow.firstElementChild.textContent = total;
 };
-getSumBtn.addEventListener("click", getSum);
 
+getSumBtn.addEventListener("click", getSum);
